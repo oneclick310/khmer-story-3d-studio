@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: khmer-story-3d-studio
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    autoDeploy: true

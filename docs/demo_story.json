@@ -1,0 +1,840 @@
+{
+  "title": "បាយមួយចាន និងពាក្យសួររបស់ម៉ែ (គំរូ KC Talk)",
+  "watermark": "KC Talk",
+  "scenes": [
+    {
+      "id": "scene_1",
+      "title": "ឈុតទី ១៖ ផ្ទះបាយពេលព្រឹក",
+      "narration": "ព្រឹកនោះ ម៉ែកំពុងដាំបបរនៅក្នុងផ្ទះបាយឈើតូចមួយ។ ផ្សែងបបរហុយឡើងតិចៗ ក្រោមពន្លឺថ្ងៃដែលចាំងកាត់បង្អួចឈើ។",
+      "speaker": "អ្នកនិទាន (ស្រី)",
+      "voice": "km-KH-SreymomNeural",
+      "imageUrl": "./scenes/scene_kitchen.jpg",
+      "audioUrl": "./audio/scene_1.mp3",
+      "duration": 7.656,
+      "timings": [
+        {
+          "word": "ព្រឹក",
+          "start": 0.1,
+          "end": 0.442,
+          "space_after": false
+        },
+        {
+          "word": "នោះ",
+          "start": 0.442,
+          "end": 0.612,
+          "space_after": true
+        },
+        {
+          "word": "ម៉ែ",
+          "start": 0.625,
+          "end": 0.764,
+          "space_after": false
+        },
+        {
+          "word": "កំពុង",
+          "start": 0.764,
+          "end": 1.183,
+          "space_after": false
+        },
+        {
+          "word": "ដាំ",
+          "start": 1.183,
+          "end": 1.322,
+          "space_after": false
+        },
+        {
+          "word": "បបរ",
+          "start": 1.322,
+          "end": 1.741,
+          "space_after": false
+        },
+        {
+          "word": "នៅក្នុង",
+          "start": 1.741,
+          "end": 2.159,
+          "space_after": false
+        },
+        {
+          "word": "ផ្ទះបាយ",
+          "start": 2.159,
+          "end": 2.578,
+          "space_after": false
+        },
+        {
+          "word": "ឈើ",
+          "start": 2.578,
+          "end": 2.717,
+          "space_after": false
+        },
+        {
+          "word": "តូច",
+          "start": 2.717,
+          "end": 2.996,
+          "space_after": false
+        },
+        {
+          "word": "មួយ។",
+          "start": 2.996,
+          "end": 3.275,
+          "space_after": true
+        },
+        {
+          "word": "ផ្សែង",
+          "start": 3.312,
+          "end": 3.533,
+          "space_after": false
+        },
+        {
+          "word": "បបរ",
+          "start": 3.533,
+          "end": 3.864,
+          "space_after": false
+        },
+        {
+          "word": "ហុយ",
+          "start": 3.864,
+          "end": 4.084,
+          "space_after": false
+        },
+        {
+          "word": "ឡើង",
+          "start": 4.084,
+          "end": 4.305,
+          "space_after": false
+        },
+        {
+          "word": "តិចៗ",
+          "start": 4.305,
+          "end": 4.525,
+          "space_after": true
+        },
+        {
+          "word": "ក្រោម",
+          "start": 4.55,
+          "end": 4.835,
+          "space_after": false
+        },
+        {
+          "word": "ពន្លឺថ្ងៃ",
+          "start": 4.835,
+          "end": 5.263,
+          "space_after": false
+        },
+        {
+          "word": "ដែល",
+          "start": 5.263,
+          "end": 5.548,
+          "space_after": false
+        },
+        {
+          "word": "ចាំង",
+          "start": 5.548,
+          "end": 5.833,
+          "space_after": false
+        },
+        {
+          "word": "កាត់",
+          "start": 5.833,
+          "end": 6.118,
+          "space_after": false
+        },
+        {
+          "word": "បង្អួច",
+          "start": 6.118,
+          "end": 6.545,
+          "space_after": false
+        },
+        {
+          "word": "ឈើ។",
+          "start": 6.545,
+          "end": 6.688,
+          "space_after": true
+        }
+      ],
+      "motion": "zoom_in",
+      "cameraPreset": "over_shoulder",
+      "evolutionStage": "childhood",
+      "evolutionLabel": "ដំណាក់កាលទី១៖ វ័យកុមារភាព (១០ ឆ្នាំ)",
+      "emotion": "gentle",
+      "aiPrompt": "Stylized 3D animated Cambodian kitchen, morning sunlight, mother in maroon blouse stirring steaming rice pot, warm wooden walls."
+    },
+    {
+      "id": "scene_2",
+      "title": "ឈុតទី ២៖ សំណួររបស់ម៉ែ",
+      "narration": "ម៉ែស្ងាត់មួយសន្ទុះ រួចសួរខ្ញុំថា «កូនចង់ឱ្យម៉ែបាត់បង់ពុកម្ដងទៀតឬ?»",
+      "speaker": "ម៉ែ (ស្រីមុំ)",
+      "voice": "km-KH-SreymomNeural",
+      "imageUrl": "./scenes/scene_mother.jpg",
+      "audioUrl": "./audio/scene_2.mp3",
+      "duration": 5.4,
+      "timings": [
+        {
+          "word": "ម៉ែ",
+          "start": 0.113,
+          "end": 0.28,
+          "space_after": false
+        },
+        {
+          "word": "ស្ងាត់",
+          "start": 0.28,
+          "end": 0.615,
+          "space_after": false
+        },
+        {
+          "word": "មួយសន្ទុះ",
+          "start": 0.615,
+          "end": 1.285,
+          "space_after": true
+        },
+        {
+          "word": "រួច",
+          "start": 1.324,
+          "end": 1.641,
+          "space_after": false
+        },
+        {
+          "word": "សួរ",
+          "start": 1.641,
+          "end": 1.958,
+          "space_after": false
+        },
+        {
+          "word": "ខ្ញុំ",
+          "start": 1.958,
+          "end": 2.116,
+          "space_after": false
+        },
+        {
+          "word": "ថា",
+          "start": 2.116,
+          "end": 2.274,
+          "space_after": true
+        },
+        {
+          "word": "កូន",
+          "start": 2.327,
+          "end": 2.575,
+          "space_after": false
+        },
+        {
+          "word": "ចង់ឱ្យ",
+          "start": 2.575,
+          "end": 2.947,
+          "space_after": false
+        },
+        {
+          "word": "ម៉ែ",
+          "start": 2.947,
+          "end": 3.071,
+          "space_after": false
+        },
+        {
+          "word": "បាត់បង់",
+          "start": 3.071,
+          "end": 3.567,
+          "space_after": false
+        },
+        {
+          "word": "ពុក",
+          "start": 3.567,
+          "end": 3.816,
+          "space_after": false
+        },
+        {
+          "word": "ម្ដងទៀត",
+          "start": 3.816,
+          "end": 4.312,
+          "space_after": false
+        },
+        {
+          "word": "ឬ",
+          "start": 4.312,
+          "end": 4.436,
+          "space_after": true
+        }
+      ],
+      "motion": "zoom_in",
+      "cameraPreset": "mother_medium",
+      "evolutionStage": "childhood",
+      "evolutionLabel": "ដំណាក់កាលទី១៖ វ័យកុមារភាព (១០ ឆ្នាំ)",
+      "emotion": "worried",
+      "aiPrompt": "Stylized 3D medium close-up of Cambodian mother holding wooden spoon with tender worried expression in warm rustic kitchen."
+    },
+    {
+      "id": "scene_3",
+      "title": "ឈុតទី ៣៖ ទឹកមុខកូនប្រុស",
+      "narration": "ខ្ញុំឱនមុខចុះ មិនហ៊ានតបឡើយ។ ខ្ញុំដឹងថាម៉ែមិនចង់ជឿទេ តែម៉ែបានមើលថែគ្រួសារអស់បីថ្ងៃ ទាំងមិនដេក។",
+      "speaker": "កូនប្រុស (ពិសិដ្ឋ)",
+      "voice": "km-KH-PisethNeural",
+      "imageUrl": "./scenes/scene_boy.jpg",
+      "audioUrl": "./audio/scene_3.mp3",
+      "duration": 7.68,
+      "timings": [
+        {
+          "word": "ខ្ញុំ",
+          "start": 0.139,
+          "end": 0.289,
+          "space_after": false
+        },
+        {
+          "word": "ឱន",
+          "start": 0.289,
+          "end": 0.59,
+          "space_after": false
+        },
+        {
+          "word": "មុខ",
+          "start": 0.59,
+          "end": 0.89,
+          "space_after": false
+        },
+        {
+          "word": "ចុះ",
+          "start": 0.89,
+          "end": 1.041,
+          "space_after": true
+        },
+        {
+          "word": "មិន",
+          "start": 1.144,
+          "end": 1.356,
+          "space_after": false
+        },
+        {
+          "word": "ហ៊ាន",
+          "start": 1.356,
+          "end": 1.569,
+          "space_after": false
+        },
+        {
+          "word": "តប",
+          "start": 1.569,
+          "end": 1.782,
+          "space_after": false
+        },
+        {
+          "word": "ឡើយ។",
+          "start": 1.782,
+          "end": 1.994,
+          "space_after": true
+        },
+        {
+          "word": "ខ្ញុំ",
+          "start": 2.046,
+          "end": 2.21,
+          "space_after": false
+        },
+        {
+          "word": "ដឹង",
+          "start": 2.21,
+          "end": 2.538,
+          "space_after": false
+        },
+        {
+          "word": "ថា",
+          "start": 2.538,
+          "end": 2.702,
+          "space_after": false
+        },
+        {
+          "word": "ម៉ែ",
+          "start": 2.702,
+          "end": 2.866,
+          "space_after": false
+        },
+        {
+          "word": "មិន",
+          "start": 2.866,
+          "end": 3.194,
+          "space_after": false
+        },
+        {
+          "word": "ចង់",
+          "start": 3.194,
+          "end": 3.522,
+          "space_after": false
+        },
+        {
+          "word": "ជឿ",
+          "start": 3.522,
+          "end": 3.686,
+          "space_after": false
+        },
+        {
+          "word": "ទេ",
+          "start": 3.686,
+          "end": 3.85,
+          "space_after": true
+        },
+        {
+          "word": "តែ",
+          "start": 4.018,
+          "end": 4.171,
+          "space_after": false
+        },
+        {
+          "word": "ម៉ែ",
+          "start": 4.171,
+          "end": 4.325,
+          "space_after": false
+        },
+        {
+          "word": "បាន",
+          "start": 4.325,
+          "end": 4.632,
+          "space_after": false
+        },
+        {
+          "word": "មើលថែ",
+          "start": 4.632,
+          "end": 5.094,
+          "space_after": false
+        },
+        {
+          "word": "គ្រួសារ",
+          "start": 5.094,
+          "end": 5.555,
+          "space_after": false
+        },
+        {
+          "word": "អស់",
+          "start": 5.555,
+          "end": 5.862,
+          "space_after": false
+        },
+        {
+          "word": "បី",
+          "start": 5.862,
+          "end": 6.016,
+          "space_after": false
+        },
+        {
+          "word": "ថ្ងៃ",
+          "start": 6.016,
+          "end": 6.17,
+          "space_after": true
+        },
+        {
+          "word": "ទាំង",
+          "start": 6.221,
+          "end": 6.427,
+          "space_after": false
+        },
+        {
+          "word": "មិន",
+          "start": 6.427,
+          "end": 6.633,
+          "space_after": false
+        },
+        {
+          "word": "ដេក។",
+          "start": 6.633,
+          "end": 6.84,
+          "space_after": true
+        }
+      ],
+      "motion": "pan_right",
+      "cameraPreset": "boy_closeup",
+      "evolutionStage": "childhood",
+      "evolutionLabel": "ដំណាក់កាលទី១៖ វ័យកុមារភាព (១០ ឆ្នាំ)",
+      "emotion": "sad",
+      "aiPrompt": "Stylized 3D emotional close-up of 10-year-old Cambodian boy in mustard yellow shirt looking down thoughtfully inside wooden house."
+    },
+    {
+      "id": "scene_4",
+      "title": "ឈុតទី ៤៖ ពេលបាយល្ងាចក្រោមពន្លឺចង្កៀង",
+      "narration": "ពេលយើងអង្គុយញ៉ាំបាយ ម៉ែសួរពុកដោយសំឡេងស្រទន់។ ក្រោមពន្លឺចង្កៀងប្រេងកាត ពុកញញឹម រួចនិយាយថា គ្រួសារយើងនឹងឆ្លងផុតរឿងលំបាកនេះទាំងអស់គ្នា។",
+      "speaker": "អ្នកនិទាន (ស្រី)",
+      "voice": "km-KH-SreymomNeural",
+      "imageUrl": "./scenes/scene_dinner.jpg",
+      "audioUrl": "./audio/scene_4.mp3",
+      "duration": 9.864,
+      "timings": [
+        {
+          "word": "ពេល",
+          "start": 0.1,
+          "end": 0.363,
+          "space_after": false
+        },
+        {
+          "word": "យើង",
+          "start": 0.363,
+          "end": 0.625,
+          "space_after": false
+        },
+        {
+          "word": "អង្គុយ",
+          "start": 0.625,
+          "end": 1.019,
+          "space_after": false
+        },
+        {
+          "word": "ញ៉ាំបាយ",
+          "start": 1.019,
+          "end": 1.413,
+          "space_after": true
+        },
+        {
+          "word": "ម៉ែ",
+          "start": 1.45,
+          "end": 1.585,
+          "space_after": false
+        },
+        {
+          "word": "សួរ",
+          "start": 1.585,
+          "end": 1.854,
+          "space_after": false
+        },
+        {
+          "word": "ពុក",
+          "start": 1.854,
+          "end": 2.123,
+          "space_after": false
+        },
+        {
+          "word": "ដោយ",
+          "start": 2.123,
+          "end": 2.392,
+          "space_after": false
+        },
+        {
+          "word": "សំឡេង",
+          "start": 2.392,
+          "end": 2.796,
+          "space_after": false
+        },
+        {
+          "word": "ស្រទន់។",
+          "start": 2.796,
+          "end": 3.2,
+          "space_after": true
+        },
+        {
+          "word": "ក្រោម",
+          "start": 3.225,
+          "end": 3.511,
+          "space_after": false
+        },
+        {
+          "word": "ពន្លឺ",
+          "start": 3.511,
+          "end": 3.798,
+          "space_after": false
+        },
+        {
+          "word": "ចង្កៀង",
+          "start": 3.798,
+          "end": 4.227,
+          "space_after": false
+        },
+        {
+          "word": "ប្រេងកាត",
+          "start": 4.227,
+          "end": 4.8,
+          "space_after": true
+        },
+        {
+          "word": "ពុក",
+          "start": 4.825,
+          "end": 4.99,
+          "space_after": false
+        },
+        {
+          "word": "ញញឹម",
+          "start": 4.99,
+          "end": 5.237,
+          "space_after": true
+        },
+        {
+          "word": "រួច",
+          "start": 5.287,
+          "end": 5.537,
+          "space_after": false
+        },
+        {
+          "word": "និយាយ",
+          "start": 5.537,
+          "end": 5.912,
+          "space_after": false
+        },
+        {
+          "word": "ថា",
+          "start": 5.912,
+          "end": 6.037,
+          "space_after": true
+        },
+        {
+          "word": "គ្រួសារ",
+          "start": 6.112,
+          "end": 6.499,
+          "space_after": false
+        },
+        {
+          "word": "យើង",
+          "start": 6.499,
+          "end": 6.757,
+          "space_after": false
+        },
+        {
+          "word": "នឹង",
+          "start": 6.757,
+          "end": 7.015,
+          "space_after": false
+        },
+        {
+          "word": "ឆ្លងផុត",
+          "start": 7.015,
+          "end": 7.531,
+          "space_after": false
+        },
+        {
+          "word": "រឿង",
+          "start": 7.531,
+          "end": 7.789,
+          "space_after": false
+        },
+        {
+          "word": "លំបាក",
+          "start": 7.789,
+          "end": 8.176,
+          "space_after": false
+        },
+        {
+          "word": "នេះ",
+          "start": 8.176,
+          "end": 8.305,
+          "space_after": false
+        },
+        {
+          "word": "ទាំងអស់គ្នា។",
+          "start": 8.305,
+          "end": 8.95,
+          "space_after": true
+        }
+      ],
+      "motion": "zoom_out",
+      "cameraPreset": "dinner_table",
+      "evolutionStage": "youth",
+      "evolutionLabel": "ដំណាក់កាលទី២៖ ការតស៊ូ និងក្ដីសង្ឃឹម",
+      "emotion": "gentle",
+      "aiPrompt": "Stylized 3D cozy evening rural Cambodian family dinner around low wooden table with kerosene lamp, father wearing krama scarf."
+    },
+    {
+      "id": "scene_5",
+      "title": "ឈុតទី ៥៖ ការវិវត្តន៍ ១៤ ឆ្នាំក្រោយមក",
+      "narration": "ដប់បួនឆ្នាំកន្លងផុតទៅ កុមារាតូចកាលនោះបានធំពេញវ័យ ហើយត្រឡប់មកផ្ទះវិញ។ សក់របស់ម៉ែមានស្កូវខ្លះហើយ តែស្នាមញញឹមក្រោមថ្ងៃរៀបលិច នៅតែកក់ក្ដៅដូចដើម។",
+      "speaker": "អ្នកនិទាន (ស្រី)",
+      "voice": "km-KH-SreymomNeural",
+      "imageUrl": "./scenes/scene_evolved.jpg",
+      "audioUrl": "./audio/scene_5.mp3",
+      "duration": 11.4,
+      "timings": [
+        {
+          "word": "ដប់",
+          "start": 0.126,
+          "end": 0.406,
+          "space_after": false
+        },
+        {
+          "word": "បួន",
+          "start": 0.406,
+          "end": 0.687,
+          "space_after": false
+        },
+        {
+          "word": "ឆ្នាំ",
+          "start": 0.687,
+          "end": 0.827,
+          "space_after": false
+        },
+        {
+          "word": "កន្លង",
+          "start": 0.827,
+          "end": 1.248,
+          "space_after": false
+        },
+        {
+          "word": "ផុត",
+          "start": 1.248,
+          "end": 1.529,
+          "space_after": false
+        },
+        {
+          "word": "ទៅ",
+          "start": 1.529,
+          "end": 1.669,
+          "space_after": true
+        },
+        {
+          "word": "កុមារា",
+          "start": 1.758,
+          "end": 2.194,
+          "space_after": false
+        },
+        {
+          "word": "តូច",
+          "start": 2.194,
+          "end": 2.485,
+          "space_after": false
+        },
+        {
+          "word": "កាលនោះ",
+          "start": 2.485,
+          "end": 2.921,
+          "space_after": false
+        },
+        {
+          "word": "បាន",
+          "start": 2.921,
+          "end": 3.212,
+          "space_after": false
+        },
+        {
+          "word": "ធំ",
+          "start": 3.212,
+          "end": 3.358,
+          "space_after": false
+        },
+        {
+          "word": "ពេញវ័យ",
+          "start": 3.358,
+          "end": 3.939,
+          "space_after": true
+        },
+        {
+          "word": "ហើយ",
+          "start": 4.029,
+          "end": 4.299,
+          "space_after": false
+        },
+        {
+          "word": "ត្រឡប់",
+          "start": 4.299,
+          "end": 4.705,
+          "space_after": false
+        },
+        {
+          "word": "មក",
+          "start": 4.705,
+          "end": 4.975,
+          "space_after": false
+        },
+        {
+          "word": "ផ្ទះ",
+          "start": 4.975,
+          "end": 5.11,
+          "space_after": false
+        },
+        {
+          "word": "វិញ។",
+          "start": 5.11,
+          "end": 5.381,
+          "space_after": true
+        },
+        {
+          "word": "សក់",
+          "start": 5.444,
+          "end": 5.709,
+          "space_after": false
+        },
+        {
+          "word": "របស់",
+          "start": 5.709,
+          "end": 6.107,
+          "space_after": false
+        },
+        {
+          "word": "ម៉ែ",
+          "start": 6.107,
+          "end": 6.239,
+          "space_after": false
+        },
+        {
+          "word": "មាន",
+          "start": 6.239,
+          "end": 6.504,
+          "space_after": false
+        },
+        {
+          "word": "ស្កូវ",
+          "start": 6.504,
+          "end": 6.769,
+          "space_after": false
+        },
+        {
+          "word": "ខ្លះ",
+          "start": 6.769,
+          "end": 6.901,
+          "space_after": false
+        },
+        {
+          "word": "ហើយ",
+          "start": 6.901,
+          "end": 7.166,
+          "space_after": true
+        },
+        {
+          "word": "តែ",
+          "start": 7.319,
+          "end": 7.457,
+          "space_after": false
+        },
+        {
+          "word": "ស្នាមញញឹម",
+          "start": 7.457,
+          "end": 8.144,
+          "space_after": false
+        },
+        {
+          "word": "ក្រោម",
+          "start": 8.144,
+          "end": 8.418,
+          "space_after": false
+        },
+        {
+          "word": "ថ្ងៃ",
+          "start": 8.418,
+          "end": 8.556,
+          "space_after": false
+        },
+        {
+          "word": "រៀប",
+          "start": 8.556,
+          "end": 8.83,
+          "space_after": false
+        },
+        {
+          "word": "លិច",
+          "start": 8.83,
+          "end": 9.105,
+          "space_after": true
+        },
+        {
+          "word": "នៅតែ",
+          "start": 9.156,
+          "end": 9.448,
+          "space_after": false
+        },
+        {
+          "word": "កក់ក្ដៅ",
+          "start": 9.448,
+          "end": 9.886,
+          "space_after": false
+        },
+        {
+          "word": "ដូចដើម។",
+          "start": 9.886,
+          "end": 10.47,
+          "space_after": true
+        }
+      ],
+      "motion": "zoom_out",
+      "cameraPreset": "evolved_sunset",
+      "evolutionStage": "adult",
+      "evolutionLabel": "ដំណាក់កាលទី៣៖ វ័យពេញវ័យ (២៤ ឆ្នាំ) & ការវិវត្តន៍រូបរាង",
+      "emotion": "happy",
+      "aiPrompt": "Stylized 3D golden sunset reunion, grown 24-year-old Cambodian son in white shirt smiling with older greying mother by stilt house and rice fields."
+    }
+  ]
+}

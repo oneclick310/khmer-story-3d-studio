@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>KhmerStory 3D Studio — ផលិតវីដេអូរឿងនិទាន 3D ខ្មែរ</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%23f5b82e'/%3E%3Cpolygon points='11,8 21,14 11,20' fill='%2316120c'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Noto+Sans+Khmer:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f0e0d;
+      --panel: #181614;
+      --card: #221f1c;
+      --border: #332d27;
+      --text: #f7f2e8;
+      --muted: #a99d8d;
+      --gold: #f5b82e;
+      --gold-dark: #17120a;
+      --sage: #58a67d;
+      --danger: #e2644a;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Kantumruy Pro', 'Noto Sans Khmer', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    .hidden { display: none !important; }
+
+    /* Mobile-First Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(24, 22, 20, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #f5b82e, #c97b18);
+      color: #17120a;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: 15px; line-height: 1.2; }
+    .brand span { display: block; font-size: 11px; color: var(--muted); }
+
+    .ratio-pill {
+      display: inline-flex;
+      background: #0d0c0b;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .ratio-pill button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ratio-pill button.active {
+      background: var(--gold);
+      color: var(--gold-dark);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 12px calc(28px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 900px) {
+      .container {
+        grid-template-columns: minmax(0, 1.1fr) minmax(360px, 0.9fr);
+        align-items: start;
+        padding: 18px;
+      }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    /* Stage Monitor */
+    .stage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .evo-tag {
+      background: rgba(245, 184, 46, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(245, 184, 46, 0.35);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .monitor-area {
+      background: radial-gradient(circle at 50% 40%, #1e1915, #090807);
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+    }
+    .video-frame {
+      position: relative;
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7), 0 0 0 1px #423930;
+      width: min(76vw, 310px);
+      aspect-ratio: 9 / 16;
+      transition: width 0.2s ease;
+    }
+    .video-frame.landscape {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+    }
+    .video-frame img,
+    .video-frame video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform-origin: center center;
+      transition: transform 0.15s linear;
+    }
+    .vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,0.45) 100%);
+    }
+    .watermark {
+      position: absolute;
+      top: 21%;
+      left: 7%;
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.48);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.75);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .video-frame.landscape .watermark { top: 6%; left: 4%; }
+
+    .subtitle-box {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      bottom: 20%;
+      text-align: center;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .video-frame.landscape .subtitle-box { bottom: 10%; }
+    .sub-text {
+      display: inline-block;
+      font-family: 'Noto Sans Khmer', 'Kantumruy Pro', sans-serif;
+      font-weight: 800;
+      font-size: 19px;
+      line-height: 1.5;
+      color: #ffffff;
+      -webkit-text-stroke: 1.4px #000000;
+      paint-order: stroke fill;
+      text-shadow:
+        -2px -2px 0 #000,
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000,
+         0px  3px 6px rgba(0, 0, 0, 0.88);
+    }
+    .kw-active { color: #ffd426; }
+
+    /* Playback Bar */
+    .controls {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--gold-dark);
+      border-color: var(--gold);
+    }
+    .btn-flex { flex: 1; }
+    .btn-sm { min-height: 34px; padding: 6px 10px; font-size: 12px; }
+    .btn-danger { color: #ff9c87; border-color: rgba(226,100,74,0.45); background: rgba(226,100,74,0.14); }
+
+    .scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .scrubber-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--gold);
+      height: 24px;
+    }
+
+    /* Timeline Strip */
+    .timeline-wrap {
+      padding: 0 14px 14px;
+    }
+    .evo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #131110;
+    }
+    .evo-step.active { color: var(--gold); font-weight: 700; }
+
+    .scene-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .scene-chip {
+      flex: 0 0 124px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .scene-chip.active {
+      border-color: var(--gold);
+      background: #2b2419;
+    }
+    .scene-chip img {
+      width: 100%;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      margin-bottom: 5px;
+    }
+    .scene-chip .s-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .scene-chip .s-meta {
+      font-size: 10.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2px;
+    }
+    .has-audio { color: var(--sage); font-weight: 700; }
+
+    /* Right / Bottom Tabs Inspector */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--border);
+      background: #131110;
+    }
+    .tab-btn {
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 12px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+    .tab-pane {
+      display: none;
+      padding: 14px;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tab-pane.active { display: flex; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 11px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .textarea { resize: vertical; line-height: 1.6; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .demo-btn {
+      border: 2px solid transparent;
+      padding: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 1/1;
+      background: #000;
+      cursor: pointer;
+    }
+    .demo-btn.active { border-color: var(--gold); }
+    .demo-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .upload-box {
+      display: block;
+      text-align: center;
+      padding: 12px;
+      border: 1.5px dashed #4a4036;
+      border-radius: 10px;
+      background: #131110;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .notice {
+      background: rgba(88, 166, 125, 0.12);
+      border: 1px solid rgba(88, 166, 125, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #b7ebd0;
+    }
+    .sample-mp4 {
+      width: 100%;
+      max-height: 360px;
+      border-radius: 10px;
+      background: #000;
+    }
+    .toast {
+      position: fixed;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      background: #252019;
+      border: 1px solid var(--gold);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 100;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">3D</div>
+      <div>
+        <h1>KhmerStory 3D</h1>
+        <span>ផលិតវីដេអូនិទានខ្មែរ ១០–១៥ នាទី</span>
+      </div>
+    </div>
+    <div class="ratio-pill" role="group" aria-label="ទម្រង់អេក្រង់">
+      <button id="btn916" type="button" class="active">9:16</button>
+      <button id="btn169" type="button">16:9</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Video Preview + Timeline Card -->
+    <section class="card">
+      <div class="stage-head">
+        <strong id="activeTitle">ឈុតទី ១៖ ផ្ទះបាយពេលព្រឹក</strong>
+        <span id="activeEvoTag" class="evo-tag">វ័យកុមារភាព</span>
+      </div>
+
+      <div class="monitor-area">
+        <div id="videoFrame" class="video-frame">
+          <img id="sceneImg" src="./scenes/scene_kitchen.jpg" alt="ឈុត 3D ខ្មែរ" />
+          <video id="sceneVid" class="hidden" playsinline muted loop></video>
+          <div class="vignette"></div>
+          <div id="wmOverlay" class="watermark">KC Talk</div>
+          <div id="subBox" class="subtitle-box">
+            <span id="subText" class="sub-text">ព្រឹកនោះ ម៉ែកំពុងដាំបបរ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="btn-row">
+          <button id="prevBtn" type="button" class="btn">◀</button>
+          <button id="playBtn" type="button" class="btn btn-gold btn-flex">▶ ចាក់សំឡេងខ្មែរ &amp; អក្សររត់</button>
+          <button id="playAllBtn" type="button" class="btn">ទាំងអស់</button>
+          <button id="nextBtn" type="button" class="btn">▶</button>
+        </div>
+
+        <div class="scrubber-row">
+          <span id="curTime">00:00</span>
+          <input id="scrubber" type="range" min="0" max="100" value="0" step="0.2" />
+          <span id="durTime">00:07</span>
+          <label style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap;">
+            <input id="bgmToggle" type="checkbox" checked /> ភ្លេង
+          </label>
+        </div>
+      </div>
+
+      <div class="timeline-wrap">
+        <div class="evo-bar">
+          <span class="evo-step" data-st="childhood">១. វ័យកុមារ</span>
+          <span>→</span>
+          <span class="evo-step" data-st="youth">២. វ័យលូតលាស់</span>
+          <span>→</span>
+          <span class="evo-step" data-st="adult">៣. វ័យពេញវ័យ</span>
+          <strong id="totalDurBadge" style="color:var(--text);">00:42</strong>
+        </div>
+        <div id="sceneStrip" class="scene-strip"></div>
+      </div>
+    </section>
+
+    <!-- Mobile Tabbed Editor -->
+    <section class="card">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="edit">អត្ថបទ</button>
+        <button type="button" class="tab-btn" data-tab="visual">រូប 3D</button>
+        <button type="button" class="tab-btn" data-tab="story">10-15 នាទី</button>
+        <button type="button" class="tab-btn" data-tab="mp4">វីដេអូ MP4</button>
+      </div>
+
+      <!-- TAB 1: Script & Audio -->
+      <div id="pane-edit" class="tab-pane active">
+        <div class="field">
+          <label for="titleInput">ឈ្មោះឈុត</label>
+          <input id="titleInput" class="input" type="text" />
+        </div>
+        <div class="field">
+          <label for="narrationInput">អត្ថបទនិទានភាសាខ្មែរ (អក្សររត់ពណ៌លឿង)</label>
+          <textarea id="narrationInput" class="textarea" rows="4"></textarea>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="wmInput">Watermark</label>
+            <input id="wmInput" class="input" type="text" value="KC Talk" />
+          </div>
+          <div class="field">
+            <label for="subColor">ពណ៌អក្សររត់</label>
+            <input id="subColor" class="input" type="color" value="#ffd426" style="height:44px;padding:4px;" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <label class="upload-box">
+            + បញ្ចូលសំឡេង MP3/M4A
+            <input id="audioUpload" type="file" accept="audio/*" hidden />
+          </label>
+          <button id="addSceneBtn" type="button" class="btn">+ បន្ថែមឈុតថ្មី</button>
+        </div>
+        <div class="grid-2">
+          <button id="dupSceneBtn" type="button" class="btn btn-sm">ចម្លងឈុតនេះ</button>
+          <button id="delSceneBtn" type="button" class="btn btn-sm btn-danger">លុបឈុតនេះ</button>
+        </div>
+      </div>
+
+      <!-- TAB 2: 3D Visuals & Character Evolution -->
+      <div id="pane-visual" class="tab-pane">
+        <div class="field">
+          <label for="evoSelect">ការវិវត្តន៍រូបរាងតួអង្គ (Character Evolution)</label>
+          <select id="evoSelect" class="select">
+            <option value="childhood">ដំណាក់កាលទី១៖ វ័យកុមារភាព (១០ ឆ្នាំ)</option>
+            <option value="youth">ដំណាក់កាលទី២៖ វ័យលូតលាស់ (១៦ ឆ្នាំ)</option>
+            <option value="adult">ដំណាក់កាលទី៣៖ វ័យពេញវ័យ (២៤ ឆ្នាំ)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="motionSelect">ចលនាកាមេរ៉ា (Ken Burns)</label>
+          <select id="motionSelect" class="select">
+            <option value="zoom_in">ពង្រីកចូលយឺតៗ (Zoom In)</option>
+            <option value="zoom_out">ពង្រួមចេញយឺតៗ (Zoom Out)</option>
+            <option value="pan_right">រំកិលទៅស្ដាំ (Pan Right)</option>
+            <option value="pan_left">រំកិលទៅឆ្វេង (Pan Left)</option>
+            <option value="static">នៅនឹង (Static)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>ជ្រើសរើសរូប 3D គំរូស្រាប់</label>
+          <div id="demoGrid" class="demo-grid"></div>
+        </div>
+
+        <label class="upload-box">
+          បញ្ចូលរូបភាព ឬវីដេអូ 3D ពីទូរស័ព្ទ (Photos / Files)
+          <input id="mediaUpload" type="file" accept="image/*,video/mp4,video/webm" hidden />
+        </label>
+
+        <div class="field">
+          <label for="geminiKey">Gemini API Key (ស្រេចចិត្ត — សម្រាប់បង្កើតរូប 3D AI ថ្មី)</label>
+          <input id="geminiKey" class="input" type="password" placeholder="AIzaSy..." />
+          <textarea id="aiPromptInput" class="textarea" rows="2" placeholder="ពិពណ៌នាឈុត 3D..."></textarea>
+          <button id="aiImgBtn" type="button" class="btn btn-gold">បង្កើតរូប 3D ថ្មីដោយ AI</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: 10-15 Minute Khmer Story Builder -->
+      <div id="pane-story" class="tab-pane">
+        <div class="field">
+          <label for="bulkScript">បិទភ្ជាប់សាច់រឿងខ្មែរវែង (១០–១៥ នាទី) ដើម្បីបំបែកជាឈុតស្វ័យប្រវត្តិ</label>
+          <textarea id="bulkScript" class="textarea" rows="5" placeholder="បិទភ្ជាប់អត្ថបទរឿងភាសាខ្មែររបស់អ្នកនៅទីនេះ..."></textarea>
+        </div>
+        <button id="splitBtn" type="button" class="btn btn-gold">បំបែកជាឈុត និងដំណាក់កាលវិវត្តន៍</button>
+
+        <div class="grid-2">
+          <button id="loadDemoBtn" type="button" class="btn btn-sm">គំរូ KC Talk (៥ ឈុត)</button>
+          <button id="load10MinBtn" type="button" class="btn btn-sm">គម្រោងវែង ១០ នាទី</button>
+        </div>
+      </div>
+
+      <!-- TAB 4: Real MP4 Sample & Server Export -->
+      <div id="pane-mp4" class="tab-pane">
+        <div class="notice">
+          <strong>គំរូ MP4 ដែលបាន Render ដោយ FFmpeg ពិតប្រាកដ៖</strong> មានសំឡេងនិយាយខ្មែរ ភ្លេង BGM និងអក្សរខ្មែររត់ពណ៌លឿងរួចស្រេច។ អ្នកអាចចុចមើល និងទាញយកចូលទូរស័ព្ទបានភ្លាមៗ!
+        </div>
+        <video class="sample-mp4" src="./sample_khmer_3d.mp4" controls playsinline preload="metadata"></video>
+        <a class="btn btn-gold" href="./sample_khmer_3d.mp4" download="KhmerStory3D_Sample.mp4">
+          ទាញយកវីដេអូគំរូ MP4
+        </a>
+
+        <div class="field" style="margin-top:6px;">
+          <label for="serverUrlInput">ភ្ជាប់ Backend Server (សម្រាប់ Render MP4 ១០–១៥ នាទីផ្ទាល់)</label>
+          <input id="serverUrlInput" class="input" type="url" placeholder="https://your-app.onrender.com" />
+          <button id="exportServerBtn" type="button" class="btn">ផលិតវីដេអូ MP4 ពីគម្រោងនេះ (តាម Server)</button>
+        </div>
+        <div id="serverExportStatus" class="hidden notice"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <audio id="voiceAudio" playsinline preload="auto"></audio>
+  <audio id="bgmAudio" src="./audio/warm_village.mp3" loop playsinline preload="auto"></audio>
+
+  <script>
+    const STAGE_KM = { childhood: 'វ័យកុមារភាព', youth: 'វ័យលូតលាស់', adult: 'វ័យពេញវ័យ' };
+    const DEMO_IMGS = [
+      './scenes/scene_kitchen.jpg',
+      './scenes/scene_mother.jpg',
+      './scenes/scene_boy.jpg',
+      './scenes/scene_dinner.jpg',
+      './scenes/scene_evolved.jpg'
+    ];
+
+    let scenes = [];
+    let activeIdx = 0;
+    let aspect = '9:16';
+    let watermark = 'KC Talk';
+    let highlightColor = '#ffd426';
+    let isPlaying = false;
+    let playAll = false;
+    let simTimer = null;
+    let simTime = 0;
+
+    const $ = (id) => document.getElementById(id);
+    const voiceEl = $('voiceAudio');
+    const bgmEl = $('bgmAudio');
+    let toastTimer = null;
+
+    function toast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+
+    function fmt(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function segmentKhmer(text) {
+      if (!text) return [];
+      if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+        const seg = new Intl.Segmenter('km', { granularity: 'word' });
+        const raw = [...seg.segment(text)].map(x => x.segment);
+        const out = [];
+        const lead = new Set(['«', '"', '(']);
+        const trail = new Set(['»', '។', '?', '!', ',', '.', '៖', 'ៗ', ')']);
+        let pre = '';
+        for (const tok of raw) {
+          if (!tok.trim()) { out.push(' '); continue; }
+          if (lead.has(tok)) { pre += tok; continue; }
+          if (trail.has(tok) && out.length) {
+            let k = out.length - 1;
+            while (k >= 0 && out[k] === ' ') k--;
+            if (k >= 0) { out[k] += tok; continue; }
+          }
+          out.push(pre + tok);
+          pre = '';
+        }
+        return out;
+      }
+      return text.split(/(\s+)/);
+    }
+
+    function fallbackTimings(text, dur) {
+      const toks = segmentKhmer(text);
+      const words = [];
+      for (let i = 0; i < toks.length; i++) {
+        if (toks[i].trim()) words.push({ word: toks[i], space_after: i + 1 < toks.length && toks[i + 1] === ' ' });
+      }
+      if (!words.length) return [];
+      const step = Math.max(2, dur || 6) / words.length;
+      return words.map((w, i) => ({ ...w, start: i * step, end: (i + 1) * step }));
+    }
+
+    function renderKaraoke(sc, t) {
+      if (!sc) return;
+      const timings = (sc.timings && sc.timings.length) ? sc.timings : fallbackTimings(sc.narration, sc.duration);
+      if (!timings.length) { $('subText').textContent = sc.narration || ''; return; }
+      const maxChars = aspect === '16:9' ? 46 : 28;
+      const chunks = [];
+      let cur = [], len = 0;
+      for (const item of timings) {
+        const wl = item.word.length + (item.space_after ? 1 : 0);
+        if (cur.length && len + wl > maxChars) { chunks.push(cur); cur = [item]; len = wl; }
+        else { cur.push(item); len += wl; }
+        if (/[។?!»]$/.test(item.word) && len >= maxChars * 0.5) { chunks.push(cur); cur = []; len = 0; }
+      }
+      if (cur.length) chunks.push(cur);
+
+      let activeChunk = chunks[0];
+      for (const ch of chunks) {
+        if (t >= ch[0].start && t <= ch[ch.length - 1].end + 0.35) { activeChunk = ch; break; }
+        if (t > ch[ch.length - 1].end) activeChunk = ch;
+      }
+      let aw = 0;
+      for (let i = 0; i < activeChunk.length; i++) {
+        if (t >= activeChunk[i].start) aw = i;
+      }
+      $('subText').innerHTML = activeChunk.map((w, idx) => {
+        const esc = w.word.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        const sp = w.space_after && idx < activeChunk.length - 1 ? ' ' : '';
+        return idx === aw ? `<span style="color:${highlightColor}">${esc}</span>${sp}` : `${esc}${sp}`;
+      }).join('');
+    }
+
+    function applyMotion(motion, p) {
+      const img = $('sceneImg');
+      const clamped = Math.max(0, Math.min(1, p));
+      if (motion === 'zoom_out') img.style.transform = `scale(${(1.14 - 0.12 * clamped).toFixed(3)})`;
+      else if (motion === 'pan_right') img.style.transform = `scale(1.12) translateX(${(-4 + 8 * clamped).toFixed(2)}%)`;
+      else if (motion === 'pan_left') img.style.transform = `scale(1.12) translateX(${(4 - 8 * clamped).toFixed(2)}%)`;
+      else if (motion === 'static') img.style.transform = 'scale(1)';
+      else img.style.transform = `scale(${(1.0 + 0.12 * clamped).toFixed(3)})`;
+    }
+
+    function renderUI() {
+      const sc = scenes[activeIdx];
+      if (!sc) return;
+
+      $('activeTitle').textContent = sc.title || `ឈុតទី ${activeIdx + 1}`;
+      $('activeEvoTag').textContent = STAGE_KM[sc.evolutionStage] || 'វ័យកុមារភាព';
+      $('wmOverlay').textContent = watermark;
+      $('durTime').textContent = fmt(sc.duration || 6);
+
+      const totalSec = scenes.reduce((a, s) => a + (Number(s.duration) || 6), 0);
+      $('totalDurBadge').textContent = fmt(totalSec);
+
+      document.querySelectorAll('.evo-step').forEach(el => {
+        el.classList.toggle('active', el.dataset.st === sc.evolutionStage);
+      });
+
+      const img = $('sceneImg');
+      const vid = $('sceneVid');
+      if (sc.videoUrl) {
+        img.classList.add('hidden');
+        vid.classList.remove('hidden');
+        if (vid.src !== sc.videoUrl) vid.src = sc.videoUrl;
+      } else {
+        vid.classList.add('hidden');
+        img.classList.remove('hidden');
+        img.src = sc.imageUrl || DEMO_IMGS[0];
+        applyMotion(sc.motion, 0.2);
+      }
+
+      // Inspector sync
+      $('titleInput').value = sc.title || '';
+      $('narrationInput').value = sc.narration || '';
+      $('evoSelect').value = sc.evolutionStage || 'childhood';
+      $('motionSelect').value = sc.motion || 'zoom_in';
+      $('aiPromptInput').value = sc.aiPrompt || '';
+
+      document.querySelectorAll('.demo-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.url === sc.imageUrl);
+      });
+
+      // Timeline strip
+      const strip = $('sceneStrip');
+      strip.innerHTML = '';
+      scenes.forEach((item, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `scene-chip${idx === activeIdx ? ' active' : ''}`;
+        b.innerHTML = `
+          <img src="${item.imageUrl || DEMO_IMGS[0]}" alt="" />
+          <div class="s-title">${idx + 1}. ${item.title || 'ឈុត'}</div>
+          <div class="s-meta">
+            <span>${(item.duration || 6).toFixed(1)}s</span>
+            <span class="${item.audioUrl ? 'has-audio' : ''}">${item.audioUrl ? '● ខ្មែរ' : '○ អក្សរ'}</span>
+          </div>
+        `;
+        b.onclick = () => selectScene(idx, false);
+        strip.appendChild(b);
+      });
+
+      renderKaraoke(sc, 0.15);
+    }
+
+    function stopPlayback(resetAll = true) {
+      isPlaying = false;
+      if (resetAll) playAll = false;
+      clearInterval(simTimer);
+      voiceEl.pause();
+      bgmEl.pause();
+      $('sceneVid').pause();
+      $('playBtn').textContent = '▶ ចាក់សំឡេងខ្មែរ & អក្សររត់';
+    }
+
+    function startPlayback(allMode = false) {
+      const sc = scenes[activeIdx];
+      if (!sc) return;
+      playAll = allMode;
+      isPlaying = true;
+      $('playBtn').textContent = '❚❚ ផ្អាក';
+
+      if (sc.videoUrl) {
+        $('sceneVid').currentTime = 0;
+        $('sceneVid').play().catch(() => {});
+      }
+
+      if ($('bgmToggle').checked) {
+        bgmEl.volume = 0.16;
+        bgmEl.play().catch(() => {});
+      }
+
+      if (sc.audioUrl) {
+        voiceEl.src = sc.audioUrl;
+        voiceEl.currentTime = 0;
+        voiceEl.play().catch(() => {
+          toast('សូមចុច ▶ ម្តងទៀតដើម្បីបើកសំឡេងលើទូរស័ព្ទ');
+        });
+      } else {
+        simTime = 0;
+        const dur = sc.duration || 6;
+        clearInterval(simTimer);
+        simTimer = setInterval(() => {
+          simTime += 0.06;
+          $('curTime').textContent = fmt(simTime);
+          $('scrubber').value = Math.min(100, (simTime / dur) * 100);
+          renderKaraoke(sc, simTime);
+          applyMotion(sc.motion, simTime / dur);
+          if (simTime >= dur) finishScene();
+        }, 60);
+      }
+    }
+
+    function finishScene() {
+      if (playAll && activeIdx + 1 < scenes.length) {
+        selectScene(activeIdx + 1, true);
+      } else {
+        stopPlayback(true);
+      }
+    }
+
+    function selectScene(idx, autoPlay = false) {
+      stopPlayback(false);
+      activeIdx = Math.max(0, Math.min(scenes.length - 1, idx));
+      renderUI();
+      if (autoPlay) startPlayback(playAll);
+    }
+
+    voiceEl.addEventListener('timeupdate', () => {
+      const sc = scenes[activeIdx];
+      if (!sc) return;
+      const dur = voiceEl.duration || sc.duration || 6;
+      const t = voiceEl.currentTime || 0;
+      $('curTime').textContent = fmt(t);
+      $('durTime').textContent = fmt(dur);
+      $('scrubber').value = Math.min(100, (t / dur) * 100);
+      renderKaraoke(sc, t);
+      applyMotion(sc.motion, t / dur);
+    });
+    voiceEl.addEventListener('ended', finishScene);
+
+    $('playBtn').onclick = () => (isPlaying ? stopPlayback(true) : startPlayback(false));
+    $('playAllBtn').onclick = () => startPlayback(true);
+    $('prevBtn').onclick = () => selectScene(activeIdx - 1);
+    $('nextBtn').onclick = () => selectScene(activeIdx + 1);
+
+    $('scrubber').oninput = (e) => {
+      const sc = scenes[activeIdx];
+      if (!sc) return;
+      const pct = Number(e.target.value) / 100;
+      const dur = voiceEl.duration || sc.duration || 6;
+      const t = pct * dur;
+      if (sc.audioUrl && voiceEl.src) voiceEl.currentTime = t;
+      $('curTime').textContent = fmt(t);
+      renderKaraoke(sc, t);
+      applyMotion(sc.motion, pct);
+    };
+
+    $('btn916').onclick = () => {
+      aspect = '9:16';
+      $('videoFrame').classList.remove('landscape');
+      $('btn916').classList.add('active');
+      $('btn169').classList.remove('active');
+      renderKaraoke(scenes[activeIdx], voiceEl.currentTime || 0.15);
+    };
+    $('btn169').onclick = () => {
+      aspect = '16:9';
+      $('videoFrame').classList.add('landscape');
+      $('btn169').classList.add('active');
+      $('btn916').classList.remove('active');
+      renderKaraoke(scenes[activeIdx], voiceEl.currentTime || 0.15);
+    };
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        $(`pane-${btn.dataset.tab}`).classList.add('active');
+      };
+    });
+
+    $('titleInput').oninput = (e) => { scenes[activeIdx].title = e.target.value; renderUI(); };
+    $('narrationInput').oninput = (e) => {
+      scenes[activeIdx].narration = e.target.value;
+      scenes[activeIdx].timings = [];
+      scenes[activeIdx].duration = Math.max(4, +(e.target.value.length / 14).toFixed(1));
+      renderKaraoke(scenes[activeIdx], 0.15);
+    };
+    $('wmInput').oninput = (e) => { watermark = e.target.value; $('wmOverlay').textContent = watermark; };
+    $('subColor').oninput = (e) => { highlightColor = e.target.value; renderKaraoke(scenes[activeIdx], voiceEl.currentTime || 0.15); };
+    $('evoSelect').onchange = (e) => { scenes[activeIdx].evolutionStage = e.target.value; renderUI(); };
+    $('motionSelect').onchange = (e) => { scenes[activeIdx].motion = e.target.value; applyMotion(e.target.value, 0.3); };
+    $('aiPromptInput').oninput = (e) => { scenes[activeIdx].aiPrompt = e.target.value; };
+
+    $('audioUpload').onchange = (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      scenes[activeIdx].audioUrl = URL.createObjectURL(f);
+      toast('បានបញ្ចូលសំឡេងផ្ទាល់ខ្លួនរួចរាល់!');
+      renderUI();
+    };
+    $('mediaUpload').onchange = (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const url = URL.createObjectURL(f);
+      if (f.type.startsWith('video/')) {
+        scenes[activeIdx].videoUrl = url;
+      } else {
+        scenes[activeIdx].videoUrl = '';
+        scenes[activeIdx].imageUrl = url;
+      }
+      toast('បានបញ្ចូលរូប/វីដេអូពីទូរស័ព្ទរួចរាល់!');
+      renderUI();
+    };
+
+    $('addSceneBtn').onclick = () => {
+      const n = scenes.length + 1;
+      scenes.push({
+        id: `scene_${Date.now()}`,
+        title: `ឈុតទី ${n}`,
+        narration: 'សរសេរអត្ថបទរឿងនិទានភាសាខ្មែរសម្រាប់ឈុតថ្មីនេះ...',
+        imageUrl: DEMO_IMGS[n % DEMO_IMGS.length],
+        audioUrl: '',
+        duration: 6,
+        timings: [],
+        motion: 'zoom_in',
+        evolutionStage: n > 4 ? 'adult' : 'childhood',
+      });
+      selectScene(scenes.length - 1);
+    };
+    $('dupSceneBtn').onclick = () => {
+      const cp = { ...scenes[activeIdx], id: `scene_${Date.now()}`, title: `${scenes[activeIdx].title} (ចម្លង)` };
+      scenes.splice(activeIdx + 1, 0, cp);
+      selectScene(activeIdx + 1);
+    };
+    $('delSceneBtn').onclick = () => {
+      if (scenes.length <= 1) return toast('ត្រូវមានយ៉ាងតិច ១ ឈុត!');
+      scenes.splice(activeIdx, 1);
+      selectScene(Math.max(0, activeIdx - 1));
+    };
+
+    $('splitBtn').onclick = () => {
+      const raw = $('bulkScript').value.trim();
+      if (!raw) return toast('សូមបិទភ្ជាប់អត្ថបទរឿងភាសាខ្មែរជាមុនសិន!');
+      const parts = raw.split(/(?<=[។?!»\n])\s*/).map(s => s.trim()).filter(Boolean);
+      const motions = ['zoom_in', 'pan_right', 'zoom_out', 'pan_left'];
+      scenes = parts.map((txt, i) => {
+        const r = i / Math.max(1, parts.length - 1);
+        const st = r < 0.35 ? 'childhood' : (r < 0.72 ? 'youth' : 'adult');
+        return {
+          id: `scene_${i + 1}`,
+          title: `ឈុតទី ${i + 1}`,
+          narration: txt,
+          imageUrl: st === 'adult' ? DEMO_IMGS[4] : DEMO_IMGS[i % 4],
+          audioUrl: '',
+          duration: Math.max(4.5, +(txt.length / 14).toFixed(1)),
+          timings: [],
+          motion: motions[i % motions.length],
+          evolutionStage: st,
+        };
+      });
+      selectScene(0);
+      toast(`បានបំបែកជា ${scenes.length} ឈុតដោយស្វ័យប្រវត្តិ!`);
+    };
+
+    async function loadDemoStory(repeatFor10Min = false) {
+      const data = await (await fetch('./demo_story.json')).json();
+      if (!repeatFor10Min) {
+        scenes = data.scenes;
+      } else {
+        const out = [];
+        for (let r = 0; r < 14; r++) {
+          data.scenes.forEach((sc, i) => {
+            const idx = r * 5 + i + 1;
+            const stage = idx <= 24 ? 'childhood' : (idx <= 50 ? 'youth' : 'adult');
+            out.push({ ...sc, id: `scene_${idx}`, title: `ឈុតទី ${idx} (${STAGE_KM[stage]})`, evolutionStage: stage });
+          });
+        }
+        scenes = out;
+      }
+      selectScene(0);
+    }
+
+    $('loadDemoBtn').onclick = () => loadDemoStory(false).then(() => toast('បានផ្ទុកគំរូ KC Talk (៥ ឈុត)!'));
+    $('load10MinBtn').onclick = () => loadDemoStory(true).then(() => toast('បានផ្ទុកគម្រោងវែង ១០ នាទី (៧០ ឈុត)!'));
+
+    // Direct-from-browser Gemini AI 3D Image Generation
+    const savedKey = localStorage.getItem('khmer_gemini_key') || '';
+    $('geminiKey').value = savedKey;
+    $('geminiKey').oninput = (e) => localStorage.setItem('khmer_gemini_key', e.target.value.trim());
+
+    $('aiImgBtn').onclick = async () => {
+      const key = $('geminiKey').value.trim();
+      if (!key) return toast('សូមបញ្ចូល Gemini API Key ជាមុនសិន!');
+      const sc = scenes[activeIdx];
+      const prompt = `Stylized 3D animated Cambodian story film still (Pixar/Blender look), warm lighting, ${sc.evolutionStage} stage, no text, no watermark. ${sc.aiPrompt || sc.narration}`;
+      $('aiImgBtn').disabled = true;
+      $('aiImgBtn').textContent = 'កំពុងបង្កើតរូប 3D...';
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${encodeURIComponent(key)}`;
+        const resp = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            instances: [{ prompt }],
+            parameters: { sampleCount: 1, aspectRatio: aspect }
+          })
+        });
+        const data = await resp.json();
+        const b64 = data?.predictions?.[0]?.bytesBase64Encoded;
+        if (!b64) throw new Error(data?.error?.message || 'ពិនិត្យ API Key របស់អ្នក');
+        sc.imageUrl = `data:image/png;base64,${b64}`;
+        sc.videoUrl = '';
+        renderUI();
+        toast('បង្កើតរូប 3D ថ្មីរួចរាល់!');
+      } catch (err) {
+        toast(`AI បរាជ័យ៖ ${err.message}`);
+      } finally {
+        $('aiImgBtn').disabled = false;
+        $('aiImgBtn').textContent = 'បង្កើតរូប 3D ថ្មីដោយ AI';
+      }
+    };
+
+    // Optional Backend FFmpeg MP4 Export
+    $('exportServerBtn').onclick = async () => {
+      const base = $('serverUrlInput').value.trim().replace(/\/$/, '');
+      if (!base) return toast('សូមបញ្ចូល URL របស់ Backend Server (ឧ. Render.com)');
+      const box = $('serverExportStatus');
+      box.classList.remove('hidden');
+      box.textContent = 'កំពុងផ្ញើទៅ Server ដើម្បីផលិតវីដេអូ MP4...';
+      try {
+        const res = await fetch(`${base}/api/render/start`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            scenes,
+            options: { aspectRatio: aspect, quality: '720p', watermark, bgm: '/assets/audio/warm_village.mp3', bgmVolume: 0.16 }
+          })
+        });
+        const job = await res.json();
+        const poll = setInterval(async () => {
+          const st = await (await fetch(`${base}/api/render/${job.jobId}`)).json();
+          box.textContent = `[${st.progress || 0}%] ${st.message || ''}`;
+          if (st.status === 'completed') {
+            clearInterval(poll);
+            box.innerHTML = `រួចរាល់! <a href="${base}${st.downloadUrl}" style="color:#ffd426;font-weight:700;">ចុចទាញយក MP4</a>`;
+          } else if (st.status === 'failed') {
+            clearInterval(poll);
+          }
+        }, 1200);
+      } catch (err) {
+        box.textContent = `មិនអាចភ្ជាប់ Server៖ ${err.message}`;
+      }
+    };
+
+    // Build demo gallery buttons
+    const dg = $('demoGrid');
+    DEMO_IMGS.forEach(url => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'demo-btn';
+      b.dataset.url = url;
+      b.innerHTML = `<img src="${url}" alt="3D Scene" />`;
+      b.onclick = () => {
+        scenes[activeIdx].imageUrl = url;
+        scenes[activeIdx].videoUrl = '';
+        renderUI();
+      };
+      dg.appendChild(b);
+    });
+
+    loadDemoStory(false);
+  </script>
+</body>
+</html>
