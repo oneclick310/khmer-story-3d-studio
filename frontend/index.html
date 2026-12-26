@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KhmerStory 3D Studio — ផលិតវីដេអូរឿងនិទាន 3D ភាសាខ្មែរ (១០-១៥ នាទី)</title>
+  <meta name="description" content="វេបសាយផលិតវីដេអូរឿងនិទាន 3D ភាសាខ្មែរ ដែលមានការវិវត្តន៍រូបរាង សំឡេងនិយាយខ្មែរធម្មជាតិ និងអក្សរខ្មែររត់ពណ៌លឿងពីក្រោម គាំទ្រ 9:16 និង 16:9 ចន្លោះ ១០-១៥ នាទី។" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%23f5b82e'/%3E%3Cpolygon points='11,8 21,14 11,20' fill='%2316120c'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand-area">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+            <rect x="2" y="4" width="24" height="20" rx="5" stroke="currentColor" stroke-width="2.2"/>
+            <polygon points="11,9.5 20,14 11,18.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">KhmerStory 3D</h1>
+          <span class="brand-sub">ស្ទូឌីយោផលិតវីដេអូនិទានខ្មែរ</span>
+        </div>
+      </div>
+
+      <div class="project-meta">
+        <input id="projectTitleInput" class="project-title-input" type="text" value="បាយមួយចាន និងពាក្យសួររបស់ម៉ែ" aria-label="ចំណងជើងគម្រោង" />
+        <div class="aspect-switch" role="group" aria-label="ទម្រង់អេក្រង់">
+          <button id="aspect916Btn" class="seg-btn active" type="button" data-aspect="9:16">
+            <span class="ratio-icon ratio-v"></span> 9:16 TikTok
+          </button>
+          <button id="aspect169Btn" class="seg-btn" type="button" data-aspect="16:9">
+            <span class="ratio-icon ratio-h"></span> 16:9 YouTube
+          </button>
+        </div>
+        <div class="duration-meter" title="រយៈពេលសរុបនៃវីដេអូ">
+          <span class="meter-label">រយៈពេល៖</span>
+          <strong id="totalDurationLabel">00:38</strong>
+          <span class="meter-sep">/</span>
+          <select id="targetMinutesSelect" class="mini-select" aria-label="គោលដៅនាទី">
+            <option value="1">១ នាទី (សាកល្បង)</option>
+            <option value="5">៥ នាទី</option>
+            <option value="10" selected>១០ នាទី</option>
+            <option value="12">១២ នាទី</option>
+            <option value="15">១៥ នាទី</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="openStoryModalBtn" class="btn btn-secondary" type="button">
+          សាច់រឿង / 10-15 នាទី
+        </button>
+        <button id="batchTtsBtn" class="btn btn-secondary" type="button">
+          បង្កើតសំឡេងទាំងអស់
+        </button>
+        <button id="saveProjectBtn" class="btn btn-ghost" type="button" title="រក្សាទុកគម្រោង">
+          រក្សាទុក
+        </button>
+        <button id="exportMp4Btn" class="btn btn-primary" type="button">
+          ផលិតវីដេអូ MP4
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Studio Workspace -->
+    <main class="workspace">
+      <!-- Left: Scene Storyboard & Character Evolution Arc -->
+      <aside class="panel panel-left">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">ឈុតឆាកសាច់រឿង</h2>
+            <span id="sceneCountBadge" class="muted-small">៥ ឈុត</span>
+          </div>
+          <button id="addSceneBtn" class="btn btn-sm btn-secondary" type="button">+ បន្ថែមឈុត</button>
+        </div>
+
+        <div class="evolution-arc-bar" aria-label="ដំណាក់កាលវិវត្តន៍រូបរាង">
+          <div class="arc-step" data-stage="childhood">
+            <span class="arc-dot"></span>
+            <span>វ័យកុមារ</span>
+          </div>
+          <div class="arc-line"></div>
+          <div class="arc-step" data-stage="youth">
+            <span class="arc-dot"></span>
+            <span>វ័យលូតលាស់</span>
+          </div>
+          <div class="arc-line"></div>
+          <div class="arc-step" data-stage="adult">
+            <span class="arc-dot"></span>
+            <span>វ័យពេញវ័យ</span>
+          </div>
+        </div>
+
+        <div id="sceneList" class="scene-list" role="listbox" aria-label="បញ្ជីឈុតឆាក"></div>
+      </aside>
+
+      <!-- Center: Live Preview Monitor (9:16 or 16:9) + Khmer Karaoke + Transport -->
+      <section class="stage-center">
+        <div class="stage-toolbar">
+          <div class="stage-info">
+            <span id="activeSceneLabel" class="stage-badge">ឈុតទី ១</span>
+            <span id="activeEvoBadge" class="evo-chip">វ័យកុមារភាព</span>
+            <span id="activeSourceChip" class="source-chip">រូបភាព 3D</span>
+          </div>
+          <div class="stage-quick-modes">
+            <button id="quickModeImageBtn" class="chip-btn active" type="button">រូប 3D / AI</button>
+            <button id="quickMode3dBtn" class="chip-btn" type="button">ម៉ាស៊ីន 3D ផ្ទាល់</button>
+            <button id="quickModeVideoBtn" class="chip-btn" type="button">វីដេអូផ្ទាល់ខ្លួន</button>
+          </div>
+        </div>
+
+        <div class="monitor-well">
+          <div id="previewFrame" class="preview-frame ratio-9-16">
+            <!-- Layer 1: Still Image with Ken Burns -->
+            <img id="previewImage" class="preview-media" src="/assets/scenes/scene_kitchen.jpg" alt="រូបភាពឈុត 3D" />
+
+            <!-- Layer 2: Uploaded / Captured Video Clip -->
+            <video id="previewVideo" class="preview-media hidden" playsinline muted loop></video>
+
+            <!-- Layer 3: Real-time Three.js 3D Khmer Stage -->
+            <canvas id="stage3dCanvas" class="preview-media hidden"></canvas>
+
+            <!-- Subtle Cinematic Vignette -->
+            <div class="cinema-vignette" aria-hidden="true"></div>
+
+            <!-- Channel Watermark (KC Talk style) -->
+            <div id="watermarkOverlay" class="watermark-overlay">KC Talk</div>
+
+            <!-- Word-by-Word Yellow Karaoke Khmer Subtitles -->
+            <div id="subtitleOverlay" class="subtitle-overlay" aria-live="polite">
+              <span class="sub-line" id="subtitleLine">ម៉ែស្ងាត់មួយសន្ទុះ រួចសួរខ្ញុំ<span class="kw-active">ថា</span></span>
+            </div>
+
+            <!-- 3D Recording Indicator -->
+            <div id="recordingBadge" class="recording-badge hidden">កំពុងថតឈុត 3D...</div>
+          </div>
+        </div>
+
+        <!-- Playback & Transport Controls -->
+        <div class="transport-bar">
+          <div class="transport-buttons">
+            <button id="prevSceneBtn" class="icon-btn" type="button" title="ឈុតមុន" aria-label="ឈុតមុន">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+            <button id="playSceneBtn" class="play-btn" type="button" title="ចាក់ឈុតនេះ" aria-label="ចាក់ឬផ្អាក">
+              <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+              <svg id="pauseIcon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </button>
+            <button id="nextSceneBtn" class="icon-btn" type="button" title="ឈុតបន្ទាប់" aria-label="ឈុតបន្ទាប់">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+            </button>
+            <button id="playAllBtn" class="btn btn-sm btn-secondary" type="button">
+              ចាក់រឿងទាំងមូល
+            </button>
+          </div>
+
+          <div class="scrubber-wrap">
+            <span id="currentTimeLabel" class="timecode">00:00</span>
+            <input id="playbackScrubber" class="scrubber" type="range" min="0" max="100" value="0" step="0.1" aria-label="របារពេលវេលា" />
+            <span id="sceneDurationLabel" class="timecode">00:06</span>
+          </div>
+
+          <div class="audio-status">
+            <label class="inline-toggle" title="បើកឬបិទភ្លេងផ្ទៃខាងក្រោយពេលសាកល្បង">
+              <input id="previewBgmToggle" type="checkbox" checked />
+              <span>ភ្លេង BGM</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Precision Inspector -->
+      <aside class="panel panel-right">
+        <div class="inspector-tabs" role="tablist">
+          <button class="tab-btn active" type="button" role="tab" data-tab="script">អត្ថបទ &amp; សំឡេង</button>
+          <button class="tab-btn" type="button" role="tab" data-tab="visual">3D &amp; ការវិវត្តន៍</button>
+          <button class="tab-btn" type="button" role="tab" data-tab="style">អក្សររត់ &amp; ភ្លេង</button>
+        </div>
+
+        <!-- TAB 1: Script & Khmer Voice -->
+        <div id="tab-script" class="tab-pane active">
+          <div class="field-group">
+            <label for="sceneTitleInput">ឈ្មោះឈុត</label>
+            <input id="sceneTitleInput" class="input" type="text" placeholder="ឧ. ឈុតទី ១៖ ផ្ទះបាយពេលព្រឹក" />
+          </div>
+
+          <div class="field-group">
+            <div class="label-row">
+              <label for="narrationInput">អត្ថបទនិទានភាសាខ្មែរ (សម្រាប់និយាយ &amp; អក្សររត់)</label>
+              <span id="charCountLabel" class="muted-small">0 អក្សរ</span>
+            </div>
+            <textarea id="narrationInput" class="textarea" rows="5" placeholder="សរសេរអត្ថបទរឿងជាភាសាខ្មែរ..."></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="voiceSelect">សំឡេងនិយាយភាសាខ្មែរ (Edge Neural TTS)</label>
+            <select id="voiceSelect" class="select">
+              <option value="km-KH-SreymomNeural">ស្រីមុំ — សំឡេងស្រីធម្មជាតិ (ឥតគិតថ្លៃ)</option>
+              <option value="km-KH-PisethNeural">ពិសិដ្ឋ — សំឡេងប្រុសធម្មជាតិ (ឥតគិតថ្លៃ)</option>
+            </select>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <div class="label-row">
+                <label for="rateRange">ល្បឿននិយាយ</label>
+                <span id="rateValueLabel" class="muted-small">+0%</span>
+              </div>
+              <input id="rateRange" type="range" min="-25" max="30" value="0" step="1" />
+            </div>
+            <div class="field-group">
+              <div class="label-row">
+                <label for="pitchRange">កម្រិតសំឡេង (Pitch)</label>
+                <span id="pitchValueLabel" class="muted-small">+0Hz</span>
+              </div>
+              <input id="pitchRange" type="range" min="-10" max="10" value="0" step="1" />
+            </div>
+          </div>
+
+          <button id="generateSceneTtsBtn" class="btn btn-primary btn-full" type="button">
+            បង្កើតសំឡេងខ្មែរ &amp; អក្សររត់ Karaoke
+          </button>
+
+          <div id="sceneAudioBadge" class="info-box hidden">
+            <span id="sceneAudioSummary">សំឡេងរួចរាល់</span>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="scene-actions-row">
+            <button id="duplicateSceneBtn" class="btn btn-sm btn-secondary" type="button">ចម្លងឈុត</button>
+            <button id="moveUpBtn" class="btn btn-sm btn-ghost" type="button">ឡើងលើ</button>
+            <button id="moveDownBtn" class="btn btn-sm btn-ghost" type="button">ចុះក្រោម</button>
+            <button id="deleteSceneBtn" class="btn btn-sm btn-danger" type="button">លុប</button>
+          </div>
+        </div>
+
+        <!-- TAB 2: 3D Visuals, Evolution & AI -->
+        <div id="tab-visual" class="tab-pane">
+          <div class="field-group">
+            <label>ប្រភពរូបភាព / 3D សម្រាប់ឈុតនេះ</label>
+            <div class="mode-grid">
+              <button class="mode-card active" type="button" data-source="image">
+                <strong>រូប 3D / AI</strong>
+                <span>Ken Burns ចលនា</span>
+              </button>
+              <button class="mode-card" type="button" data-source="3d_stage">
+                <strong>ម៉ាស៊ីន 3D ផ្ទាល់</strong>
+                <span>Three.js មានចលនា</span>
+              </button>
+              <button class="mode-card" type="button" data-source="video">
+                <strong>វីដេអូ Upload</strong>
+                <span>MP4 / WebM</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="evolutionStageSelect">ការវិវត្តន៍រូបរាងតួអង្គ (Character Evolution)</label>
+            <select id="evolutionStageSelect" class="select">
+              <option value="childhood">ដំណាក់កាលទី១៖ វ័យកុមារភាព (១០ ឆ្នាំ — អាវលឿង)</option>
+              <option value="youth">ដំណាក់កាលទី២៖ វ័យយុវវ័យ &amp; ការតស៊ូ (១៦ ឆ្នាំ — អាវសិស្ស)</option>
+              <option value="adult">ដំណាក់កាលទី៣៖ វ័យពេញវ័យ &amp; ជោគជ័យ (២៤ ឆ្នាំ — អាវស + ម៉ែស្កូវ)</option>
+            </select>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="cameraPresetSelect">ប្លង់កាមេរ៉ា 3D</label>
+              <select id="cameraPresetSelect" class="select">
+                <option value="over_shoulder">ផ្ទះបាយ Over-Shoulder</option>
+                <option value="mother_medium">ម៉ែប្លង់ជិត (Medium)</option>
+                <option value="boy_closeup">កូនប្រុសប្លង់ជិត (Close-up)</option>
+                <option value="mother_stirring">ម៉ែកូរបបរ (Stirring)</option>
+                <option value="dinner_table">តុបាយចង្កៀង (Family Dinner)</option>
+                <option value="evolved_sunset">វិវត្តន៍ថ្ងៃរៀបលិច (Sunset)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="emotionSelect">ទឹកមុខតួអង្គ</label>
+              <select id="emotionSelect" class="select">
+                <option value="gentle">ស្ងប់ស្ងាត់ / កក់ក្ដៅ</option>
+                <option value="worried">បារម្ភ / សួរនាំ</option>
+                <option value="sad">សោកសៅ / ឱនមុខ</option>
+                <option value="happy">ញញឹម / រីករាយ</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="lightingSelect">ពន្លឺបរិយាកាស</label>
+              <select id="lightingSelect" class="select">
+                <option value="morning_warm">ពន្លឺព្រឹកចាំងបង្អួច</option>
+                <option value="evening_lamp">ពន្លឺចង្កៀងប្រេងកាត</option>
+                <option value="sunset_gold">ថ្ងៃរៀបលិចពណ៌មាស</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="motionSelect">ចលនាកាមេរ៉ារូបភាព</label>
+              <select id="motionSelect" class="select">
+                <option value="zoom_in">ពង្រីកចូលយឺតៗ (Zoom In)</option>
+                <option value="zoom_out">ពង្រួមចេញយឺតៗ (Zoom Out)</option>
+                <option value="pan_right">រំកិលទៅស្ដាំ (Pan Right)</option>
+                <option value="pan_left">រំកិលទៅឆ្វេង (Pan Left)</option>
+                <option value="static">នៅនឹង (Static)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 3D Capture Action (shown when 3D stage active) -->
+          <div id="capture3dBox" class="info-box hidden">
+            <p class="muted-small">ម៉ាស៊ីន 3D ផ្ទាល់កំពុងដំណើរការ! អ្នកអាចថតចលនា 3D នេះទុកជាឈុតវីដេអូ ឬប្រព័ន្ធនឹងថតរូបភាព 3D ស្វ័យប្រវត្តិពេល Export MP4។</p>
+            <button id="capture3dClipBtn" class="btn btn-sm btn-primary btn-full" type="button">
+              ថតចលនា 3D នេះ (៤ វិនាទី) ដាក់ចូលឈុត
+            </button>
+          </div>
+
+          <!-- Demo 3D Gallery -->
+          <div class="field-group">
+            <label>ជ្រើសរើសឈុត 3D គំរូស្រាប់</label>
+            <div id="demoGallery" class="demo-gallery"></div>
+          </div>
+
+          <!-- Upload Custom Image / Video -->
+          <div class="field-group">
+            <label>បញ្ចូលរូបភាព ឬវីដេអូ 3D ផ្ទាល់ខ្លួន</label>
+            <label class="upload-dropzone" for="mediaUploadInput">
+              <span>ចុចដើម្បីជ្រើសរើសរូបភាព (JPG/PNG) ឬវីដេអូ (MP4/WebM)</span>
+              <input id="mediaUploadInput" type="file" accept="image/*,video/mp4,video/webm" hidden />
+            </label>
+          </div>
+
+          <!-- AI 3D Image Generator (Gemini / Imagen) -->
+          <div class="field-group">
+            <label for="aiPromptInput">បង្កើតរូប 3D ថ្មីដោយ AI (Prompt)</label>
+            <textarea id="aiPromptInput" class="textarea" rows="3" placeholder="ពិពណ៌នាឈុត 3D (ភាសាអង់គ្លេស ឬខ្មែរ)..."></textarea>
+            <button id="generateAiImageBtn" class="btn btn-secondary btn-full" type="button">
+              បង្កើតរូប 3D ដោយ AI (Gemini / Imagen)
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 3: Subtitles, Watermark, BGM & Export -->
+        <div id="tab-style" class="tab-pane">
+          <div class="field-group">
+            <label for="watermarkInput">ឈ្មោះឆានែល / Watermark (ដូច KC Talk)</label>
+            <input id="watermarkInput" class="input" type="text" value="KC Talk" placeholder="ទុកទទេបើមិនចង់បង្ហាញ" />
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <div class="label-row">
+                <label for="subFontSizeRange">ទំហំអក្សរខ្មែរ</label>
+                <span id="subFontSizeLabel" class="muted-small">48px</span>
+              </div>
+              <input id="subFontSizeRange" type="range" min="32" max="68" value="48" />
+            </div>
+            <div class="field-group">
+              <div class="label-row">
+                <label for="subBottomRange">កម្ពស់ពីបាតអេក្រង់</label>
+                <span id="subBottomLabel" class="muted-small">22%</span>
+              </div>
+              <input id="subBottomRange" type="range" min="6" max="38" value="22" />
+            </div>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="highlightColorInput">ពណ៌អក្សររត់ (Karaoke)</label>
+              <input id="highlightColorInput" class="color-input" type="color" value="#FFD426" />
+            </div>
+            <div class="field-group">
+              <label for="exportQualitySelect">គុណភាពវីដេអូ MP4</label>
+              <select id="exportQualitySelect" class="select">
+                <option value="720p" selected>720p HD (លឿន ស័ក្ដិសម 10-15 នាទី)</option>
+                <option value="1080p">1080p Full HD (ច្បាស់បំផុត)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="field-group">
+            <label for="bgmSelect">ភ្លេងផ្ទៃខាងក្រោយ (Background Music)</label>
+            <select id="bgmSelect" class="select">
+              <option value="/assets/audio/warm_village.mp3">ភ្លេងភូមិកំណើតកក់ក្ដៅ (Warm Village)</option>
+              <option value="/assets/audio/emotional_memory.mp3">ភ្លេងមនោសញ្ចេតនា (Emotional Memory)</option>
+              <option value="">គ្មានភ្លេងផ្ទៃខាងក្រោយ</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <div class="label-row">
+              <label for="bgmVolumeRange">កម្រិតសំឡេងភ្លេង BGM</label>
+              <span id="bgmVolumeLabel" class="muted-small">16%</span>
+            </div>
+            <input id="bgmVolumeRange" type="range" min="0" max="45" value="16" />
+          </div>
+
+          <div class="field-group">
+            <label class="upload-dropzone upload-compact" for="bgmUploadInput">
+              <span>+ បញ្ចូលភ្លេង MP3 ផ្ទាល់ខ្លួន</span>
+              <input id="bgmUploadInput" type="file" accept="audio/mpeg,audio/wav,audio/mp4" hidden />
+            </label>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="field-group">
+            <label for="geminiApiKeyInput">Gemini API Key (សម្រាប់ AI សាច់រឿង &amp; រូប 3D)</label>
+            <input id="geminiApiKeyInput" class="input" type="password" placeholder="AIzaSy... (រក្សាទុកតែក្នុង Browser អ្នកប៉ុណ្ណោះ)" autocomplete="off" />
+            <span class="muted-small">ប្រព័ន្ធសំឡេងខ្មែរ, អក្សររត់ Karaoke, ម៉ាស៊ីន 3D និង Export MP4 ដំណើរការឥតគិតថ្លៃដោយមិនចាំបាច់មាន API Key ទេ។</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Bottom Multi-Scene Timeline Strip -->
+    <footer class="timeline-dock" aria-label="បន្ទាត់ពេលវេលាឈុតឆាក">
+      <div class="timeline-header">
+        <span class="timeline-title">បន្ទាត់ពេលវេលាវីដេអូ (Timeline)</span>
+        <span id="timelineStats" class="muted-small">៥ ឈុត • ០០:៣៨ • អក្សរខ្មែររត់ Karaoke</span>
+      </div>
+      <div id="timelineTrack" class="timeline-track"></div>
+    </footer>
+  </div>
+
+  <!-- Story & 10-15 Min Long-Form Modal -->
+  <div id="storyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="storyModalTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h2 id="storyModalTitle">បង្កើត ឬបំបែកសាច់រឿងខ្មែរ (១ – ១៥ នាទី)</h2>
+        <button id="closeStoryModalBtn" class="icon-btn" type="button" aria-label="បិទ">✕</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="modal-tab active" type="button" data-mtab="templates">គំរូរឿងស្រាប់ (1–15 នាទី)</button>
+        <button class="modal-tab" type="button" data-mtab="paste">បញ្ចូលអត្ថបទ &amp; បំបែកឈុត</button>
+        <button class="modal-tab" type="button" data-mtab="ai">បង្កើតដោយ Gemini AI</button>
+      </div>
+
+      <div id="mtab-templates" class="modal-pane active">
+        <p class="muted-text">ជ្រើសរើសគម្រោងគំរូ ដើម្បីចាប់ផ្ដើមភ្លាមៗដោយមានការវិវត្តន៍រូបរាង ៣ ដំណាក់កាលស្រាប់៖</p>
+        <div class="template-grid">
+          <div class="template-card">
+            <h3>គំរូខ្លី KC Talk (១ នាទី)</h3>
+            <p>៥ ឈុតរហ័ស — ម៉ែដាំបបរ សំណួររបស់ម៉ែ តុបាយចង្កៀង និងការវិវត្តន៍ ១៤ ឆ្នាំក្រោយ។ ស័ក្ដិសមសម្រាប់សាក Export MP4 ភ្លាមៗ។</p>
+            <button class="btn btn-primary btn-sm load-template-btn" type="button" data-minutes="1">ប្រើគំរូ ១ នាទី</button>
+          </div>
+          <div class="template-card">
+            <h3>រឿងនិទានគ្រួសារពេញលេញ (១០ នាទី)</h3>
+            <p>៣ ជំពូកវែង (~៤០+ ឈុត) — រៀបរាប់លម្អិតពីកុមារភាពដល់វ័យពេញវ័យ ទម្រង់ YouTube 16:9 ឬ TikTok 9:16។</p>
+            <button class="btn btn-secondary btn-sm load-template-btn" type="button" data-minutes="10">ប្រើគំរូ ១០ នាទី</button>
+          </div>
+          <div class="template-card">
+            <h3>រឿងនិទានវែងពិសេស (១៥ នាទី)</h3>
+            <p>គម្រោងវីដេអូវែង (~៥០+ ឈុត) ជាមួយការវិវត្តន៍រូបរាងពេញលេញ សម្រាប់ផលិតវីដេអូវែងលើ YouTube/Facebook។</p>
+            <button class="btn btn-secondary btn-sm load-template-btn" type="button" data-minutes="15">ប្រើគំរូ ១៥ នាទី</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mtab-paste" class="modal-pane">
+        <div class="field-group">
+          <label for="rawScriptInput">បិទភ្ជាប់អត្ថបទរឿងភាសាខ្មែររបស់អ្នក (អាចដាក់រហូតដល់ ១,៥០០ – ២,៥០០ ពាក្យសម្រាប់ ១០–១៥ នាទី)</label>
+          <textarea id="rawScriptInput" class="textarea" rows="8" placeholder="បិទភ្ជាប់សាច់រឿងភាសាខ្មែរនៅទីនេះ... ប្រព័ន្ធនឹងបំបែកជាឈុតៗ ជ្រើសរើសសំឡេង ប្លង់កាមេរ៉ា និងដំណាក់កាលវិវត្តន៍រូបរាងដោយស្វ័យប្រវត្តិ។"></textarea>
+        </div>
+        <div class="field-row-2">
+          <div class="field-group">
+            <label for="splitModeSelect">ប្រភេទឈុតដំបូង</label>
+            <select id="splitModeSelect" class="select">
+              <option value="hybrid">រូបភាព 3D + ចលនា Ken Burns</option>
+              <option value="3d_stage">ម៉ាស៊ីន 3D ផ្ទាល់ (Three.js)</option>
+            </select>
+          </div>
+          <div class="field-group" style="display:flex;align-items:flex-end;">
+            <button id="runSplitScriptBtn" class="btn btn-primary btn-full" type="button">បំបែកជាឈុតស្វ័យប្រវត្តិ</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mtab-ai" class="modal-pane">
+        <div class="field-group">
+          <label for="aiTopicInput">ប្រធានបទរឿងនិទានខ្មែរ</label>
+          <input id="aiTopicInput" class="input" type="text" placeholder="ឧ. កូនប្រុសកសិករក្រីក្រតស៊ូរៀន ១៥ ឆ្នាំ រហូតក្លាយជាគ្រូពេទ្យជួយអ្នកភូមិ" />
+        </div>
+        <div class="field-row-2">
+          <div class="field-group">
+            <label for="aiMinutesSelect">រយៈពេលគោលដៅ</label>
+            <select id="aiMinutesSelect" class="select">
+              <option value="2">២ នាទី (~១០ ឈុត)</option>
+              <option value="5">៥ នាទី (~២៥ ឈុត)</option>
+              <option value="10" selected>១០ នាទី (~៥០ ឈុត)</option>
+              <option value="15">១៥ នាទី (~៧៥ ឈុត)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="aiModalKeyInput">Gemini API Key</label>
+            <input id="aiModalKeyInput" class="input" type="password" placeholder="AIzaSy..." />
+          </div>
+        </div>
+        <button id="runAiStoryBtn" class="btn btn-primary btn-full" type="button">ឱ្យ AI និពន្ធសាច់រឿង និងបែងចែកឈុត 3D</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MP4 Export Progress & Download Modal -->
+  <div id="exportModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="exportModalTitle">ផលិតវីដេអូ MP4</h2>
+        <button id="closeExportModalBtn" class="icon-btn" type="button" aria-label="បិទ">✕</button>
+      </div>
+      <div class="export-body">
+        <p id="exportStatusText" class="export-status">កំពុងត្រៀមផលិតវីដេអូ...</p>
+        <div class="progress-track">
+          <div id="exportProgressBar" class="progress-fill" style="width:0%"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="exportProgressPct">0%</span>
+          <span id="exportDetailMeta" class="muted-small">FFmpeg H.264 + Khmer Karaoke ASS</span>
+        </div>
+
+        <div id="exportResultBox" class="export-result hidden">
+          <video id="exportedVideoPlayer" class="exported-player" controls playsinline></video>
+          <div class="export-actions">
+            <a id="downloadMp4Link" class="btn btn-primary btn-full" href="#" download>
+              ទាញយកវីដេអូ MP4
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Hidden Audio Players -->
+  <audio id="voiceAudio" preload="auto"></audio>
+  <audio id="bgmAudio" loop preload="auto"></audio>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+data/tts/*
+data/renders/*
+data/uploads/*
+data/projects/*
+!data/tts/.gitkeep
+!data/renders/.gitkeep
+!data/uploads/.gitkeep
+!data/projects/.gitkeep
+assets/audio/*.wav
+.DS_Store
